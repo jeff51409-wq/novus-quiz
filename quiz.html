@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>靈魂頻率測驗 — Novus Crystal Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(160deg, #f8f5ff 0%, #f0ebff 50%, #f8f0ff 100%); min-height: 100vh; }
+
+    .question-card {
+      animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .slide-out {
+      animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(-40px); }
+    }
+
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(180,140,255,0.2);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      color: #4a3870;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .option-btn:hover {
+      background: rgba(155,127,212,0.12);
+      border-color: rgba(155,127,212,0.4);
+      transform: translateX(4px);
+    }
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .progress-bar {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #9b7fd4, #c890f0);
+      border-radius: 4px;
+      height: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <div style="max-width:480px; margin:0 auto; padding:24px 16px;">
+
+    <!-- Brand -->
+    <div style="text-align:center; margin-bottom:28px; padding-top:16px;">
+      <div style="font-size:10px; letter-spacing:0.38em; color:#9b7fd4; font-weight:500;">NOVUS CRYSTAL LIFE</div>
+      <div style="font-size:10px; letter-spacing:0.2em; color:#b090d4; margin-top:4px;">靈魂頻率測驗</div>
+    </div>
+
+    <!-- Progress -->
+    <div style="margin-bottom:24px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <span id="progress-text" style="font-size:11px; color:#9b7fd4; letter-spacing:0.1em;">1 / 25</span>
+        <span id="progress-pct" style="font-size:11px; color:#b090d4;">4%</span>
+      </div>
+      <div style="background:rgba(180,140,255,0.12); border-radius:4px; height:4px;">
+        <div id="progress-bar" class="progress-bar" style="width:4%;"></div>
+      </div>
+    </div>
+
+    <!-- Question card -->
+    <div id="question-container" style="background:rgba(255,255,255,0.72); backdrop-filter:blur(14px); border-radius:24px; padding:28px 24px; box-shadow:0 8px 40px rgba(140,100,220,0.12);">
+      <div id="question-card" class="question-card">
+        <div id="question-number" style="font-size:10px; letter-spacing:0.2em; color:#b090d4; margin-bottom:12px;">Q. 01</div>
+        <div id="question-text" style="font-size:17px; line-height:1.7; color:#3d2870; font-weight:500; margin-bottom:24px; letter-spacing:0.02em;"></div>
+        <div id="options-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let questions = [];
+    let typeMap = {};
+    const scores = [0, 0, 0, 0]; // dimensions 0-3
+    let current = 0;
+
+    function updateProgress(index) {
+      const pct = Math.round(((index) / 25) * 100);
+      document.getElementById('progress-text').textContent = (index + 1) + ' / 25';
+      document.getElementById('progress-pct').textContent = pct + '%';
+      document.getElementById('progress-bar').style.width = Math.max(4, pct) + '%';
+    }
+
+    function showQuestion(index) {
+      const q = questions[index];
+      const card = document.getElementById('question-card');
+
+      const numStr = String(index + 1).padStart(2, '0');
+      document.getElementById('question-number').textContent = 'Q. ' + numStr;
+      document.getElementById('question-text').textContent = q.text;
+
+      const optList = document.getElementById('options-list');
+      optList.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = '<span style="color:#b090d4; font-weight:600; margin-right:10px;">' + opt.label + '</span>' + opt.text;
+        btn.addEventListener('click', () => handleAnswer(opt.value, q.dimension));
+        optList.appendChild(btn);
+      });
+
+      card.classList.remove('slide-out');
+      card.classList.add('question-card');
+      void card.offsetWidth; // force reflow to restart animation
+      updateProgress(index);
+    }
+
+    function handleAnswer(value, dimension) {
+      document.querySelectorAll('.option-btn').forEach(b => { b.disabled = true; });
+      scores[dimension] += value;
+      const card = document.getElementById('question-card');
+
+      card.classList.remove('question-card');
+      card.classList.add('slide-out');
+
+      setTimeout(() => {
+        current++;
+        if (current < questions.length) {
+          showQuestion(current);
+        } else {
+          finishQuiz();
+        }
+      }, 280);
+    }
+
+    function determineType() {
+      const dimCounts = [0, 0, 0, 0];
+      questions.forEach(q => dimCounts[q.dimension]++);
+
+      const bits = scores.map((score, i) => {
+        const threshold = dimCounts[i] * 1.5;
+        return score >= threshold ? 'H' : 'L';
+      }).join('');
+
+      return typeMap[bits] || 'S05';
+    }
+
+    function finishQuiz() {
+      const typeId = determineType();
+      document.getElementById('question-container').innerHTML =
+        '<div style="text-align:center; padding:40px 0;">' +
+        '<div style="font-size:14px; color:#9b7fd4; letter-spacing:0.2em;">正在解析你的靈魂頻率⋯</div>' +
+        '</div>';
+      setTimeout(() => {
+        window.location.href = 'result.html?type=' + typeId;
+      }, 1200);
+    }
+
+    fetch('assets/data/questions.json')
+      .then(r => r.json())
+      .then(data => {
+        questions = data.questions;
+        typeMap = data.typeMap;
+        showQuestion(0);
+      })
+      .catch(err => {
+        console.error('載入題目失敗:', err);
+        document.getElementById('question-container').innerHTML =
+          '<div style="text-align:center; padding:40px 0;">' +
+          '<div style="font-size:14px; color:#c07070; letter-spacing:0.1em;">載入失敗，請重新整理頁面</div>' +
+          '</div>';
+      });
+  </script>
+</body>
+</html>

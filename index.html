@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>靈魂頻率測驗 — Novus Crystal Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(160deg, #f8f5ff 0%, #f0ebff 50%, #f8f0ff 100%); min-height: 100vh; }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: floatUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.5s; }
+
+    .start-btn {
+      background: linear-gradient(135deg, #9b7fd4 0%, #7b5cbf 100%);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 48px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(123,92,191,0.28);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .start-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(123,92,191,0.38);
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <div style="max-width:480px; margin:0 auto; padding:48px 24px; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:24px;">
+
+    <!-- Brand -->
+    <div class="fade-up">
+      <div style="font-size:11px; letter-spacing:0.42em; color:#9b7fd4; font-weight:500; margin-bottom:8px;">NOVUS CRYSTAL LIFE</div>
+      <div style="width:40px; height:1px; background:rgba(155,127,212,0.3); margin:0 auto;"></div>
+    </div>
+
+    <!-- Hero text -->
+    <div class="fade-up delay-1">
+      <h1 style="font-size:28px; font-weight:300; color:#3d2870; letter-spacing:0.18em; line-height:1.5; margin-bottom:12px;">靈魂頻率測驗</h1>
+      <p style="font-size:13px; color:#7b5cbf; line-height:1.8; letter-spacing:0.05em; max-width:300px; margin:0 auto;">透過 25 個問題，揭開你的靈魂原型<br>找到屬於你的命定水晶能量</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="fade-up delay-2" style="display:flex; gap:32px;">
+      <div>
+        <div style="font-size:20px; font-weight:300; color:#3d2870; letter-spacing:0.1em;">25</div>
+        <div style="font-size:10px; color:#9b7fd4; letter-spacing:0.2em; margin-top:2px;">個問題</div>
+      </div>
+      <div style="width:1px; background:rgba(155,127,212,0.2);"></div>
+      <div>
+        <div style="font-size:20px; font-weight:300; color:#3d2870; letter-spacing:0.1em;">16</div>
+        <div style="font-size:10px; color:#9b7fd4; letter-spacing:0.2em; margin-top:2px;">種靈魂原型</div>
+      </div>
+      <div style="width:1px; background:rgba(155,127,212,0.2);"></div>
+      <div>
+        <div style="font-size:20px; font-weight:300; color:#3d2870; letter-spacing:0.1em;">5</div>
+        <div style="font-size:10px; color:#9b7fd4; letter-spacing:0.2em; margin-top:2px;">分鐘完成</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="fade-up delay-3">
+      <button class="start-btn" onclick="window.location.href='quiz.html'">開始測驗</button>
+      <div style="font-size:10px; color:#b090d4; margin-top:12px; letter-spacing:0.1em;">免費 · 無需登入</div>
+    </div>
+
+  </div>
+</body>
+</html>

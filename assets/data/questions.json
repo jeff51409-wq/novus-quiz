@@ -1,0 +1,297 @@
+{
+  "typeMap": {
+    "HHHH": "S01",
+    "HHHL": "S05",
+    "HHLH": "S02",
+    "HHLL": "S03",
+    "HLHH": "S04",
+    "HLHL": "S16",
+    "HLLH": "S06",
+    "HLLL": "S07",
+    "LHHH": "S08",
+    "LHHL": "S09",
+    "LHLH": "S10",
+    "LHLL": "S11",
+    "LLHH": "S12",
+    "LLHL": "S13",
+    "LLLH": "S14",
+    "LLLL": "S15"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "dimension": 0,
+      "text": "當你進入一個陌生的空間，你最先感受到的是？",
+      "options": [
+        { "label": "A", "text": "空間的整體氛圍與能量流動", "value": 3 },
+        { "label": "B", "text": "視覺上的顏色與佈置細節", "value": 1 },
+        { "label": "C", "text": "人與人之間的互動關係", "value": 2 },
+        { "label": "D", "text": "具體的物品擺設與功能性", "value": 0 }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": 1,
+      "text": "朋友在迷惘時來找你，你通常會？",
+      "options": [
+        { "label": "A", "text": "主動提出你認為最好的方向並帶著他走", "value": 3 },
+        { "label": "B", "text": "陪他分析各種可能性，讓他自己決定", "value": 1 },
+        { "label": "C", "text": "先讓他把情緒說完，再提建議", "value": 2 },
+        { "label": "D", "text": "提供具體實際的解決步驟", "value": 0 }
+      ]
+    },
+    {
+      "id": 3,
+      "dimension": 2,
+      "text": "面對一件事情，你習慣先做什麼？",
+      "options": [
+        { "label": "A", "text": "思考它背後的本質與根源", "value": 3 },
+        { "label": "B", "text": "蒐集相關資訊再做判斷", "value": 2 },
+        { "label": "C", "text": "直接行動，邊做邊修正", "value": 0 },
+        { "label": "D", "text": "問有經驗的人怎麼做", "value": 1 }
+      ]
+    },
+    {
+      "id": 4,
+      "dimension": 3,
+      "text": "你在解決問題時，通常會？",
+      "options": [
+        { "label": "A", "text": "想出從未有人嘗試過的新方法", "value": 3 },
+        { "label": "B", "text": "結合現有方法加入自己的改良", "value": 2 },
+        { "label": "C", "text": "採用已被驗證有效的方式", "value": 0 },
+        { "label": "D", "text": "先研究各種方法的優劣再選擇", "value": 1 }
+      ]
+    },
+    {
+      "id": 5,
+      "dimension": 0,
+      "text": "你如何看待「預感」這件事？",
+      "options": [
+        { "label": "A", "text": "預感是非常真實的信號，我高度依賴它", "value": 3 },
+        { "label": "B", "text": "預感有時準確，但我會配合理性判斷", "value": 2 },
+        { "label": "C", "text": "預感只是情緒反應，不太可靠", "value": 0 },
+        { "label": "D", "text": "我偶爾有預感，但不會主動依賴它", "value": 1 }
+      ]
+    },
+    {
+      "id": 6,
+      "dimension": 1,
+      "text": "在一個群體中，你通常扮演的角色是？",
+      "options": [
+        { "label": "A", "text": "自然而然地帶領大家前進的人", "value": 3 },
+        { "label": "B", "text": "在背後默默支持並協調的人", "value": 1 },
+        { "label": "C", "text": "負責讓氣氛活絡、照顧情緒的人", "value": 2 },
+        { "label": "D", "text": "專注於執行細節、把事情做好的人", "value": 0 }
+      ]
+    },
+    {
+      "id": 7,
+      "dimension": 2,
+      "text": "你看一件事情，通常看到的是？",
+      "options": [
+        { "label": "A", "text": "這件事真正的核心與本質", "value": 3 },
+        { "label": "B", "text": "它與其他事情的連結與脈絡", "value": 2 },
+        { "label": "C", "text": "它的表面現象與直接結果", "value": 0 },
+        { "label": "D", "text": "它對不同人的影響與感受", "value": 1 }
+      ]
+    },
+    {
+      "id": 8,
+      "dimension": 3,
+      "text": "當你無聊時，你最可能做的事是？",
+      "options": [
+        { "label": "A", "text": "突然冒出一個新點子並開始實作", "value": 3 },
+        { "label": "B", "text": "探索一個一直想深入了解的主題", "value": 2 },
+        { "label": "C", "text": "找人聊天或安排一個活動", "value": 0 },
+        { "label": "D", "text": "做一件平常一直想做但沒時間的事", "value": 1 }
+      ]
+    },
+    {
+      "id": 9,
+      "dimension": 0,
+      "text": "你對「能量」這個概念的感受是？",
+      "options": [
+        { "label": "A", "text": "我能清楚感受到環境與人的能量頻率", "value": 3 },
+        { "label": "B", "text": "我能感受到一些，但說不清楚", "value": 2 },
+        { "label": "C", "text": "我理解這個概念但自己較少感受到", "value": 1 },
+        { "label": "D", "text": "這對我來說太抽象，感受不到", "value": 0 }
+      ]
+    },
+    {
+      "id": 10,
+      "dimension": 1,
+      "text": "當你看到一個問題時，你的第一反應是？",
+      "options": [
+        { "label": "A", "text": "我知道應該要怎麼做，想帶大家往前走", "value": 3 },
+        { "label": "B", "text": "我想先確定大家的想法再提出方向", "value": 1 },
+        { "label": "C", "text": "我想先了解為什麼會發生這個問題", "value": 2 },
+        { "label": "D", "text": "我想找出最穩健的解決步驟", "value": 0 }
+      ]
+    },
+    {
+      "id": 11,
+      "dimension": 2,
+      "text": "當你觀察一個人，你最先注意到的是？",
+      "options": [
+        { "label": "A", "text": "他們言語與行為背後的隱藏動機", "value": 3 },
+        { "label": "B", "text": "他們的情緒狀態與感受", "value": 2 },
+        { "label": "C", "text": "他們的外貌與行為舉止", "value": 0 },
+        { "label": "D", "text": "他們與周圍環境的互動方式", "value": 1 }
+      ]
+    },
+    {
+      "id": 12,
+      "dimension": 3,
+      "text": "你的工作或創作方式通常是？",
+      "options": [
+        { "label": "A", "text": "跟著靈感走，過程中持續迸發新想法", "value": 3 },
+        { "label": "B", "text": "有計畫地推進，但保留彈性空間", "value": 2 },
+        { "label": "C", "text": "按照既定的步驟穩定推進", "value": 0 },
+        { "label": "D", "text": "先做好充分準備，再開始執行", "value": 1 }
+      ]
+    },
+    {
+      "id": 13,
+      "dimension": 0,
+      "text": "你在人群中容易發生什麼情況？",
+      "options": [
+        { "label": "A", "text": "我會不自覺地吸收他人的情緒與能量", "value": 3 },
+        { "label": "B", "text": "我會感受到整體氣氛，但不會被帶走", "value": 2 },
+        { "label": "C", "text": "我通常只專注在我想聊的對象上", "value": 1 },
+        { "label": "D", "text": "我較少受到環境氣氛影響", "value": 0 }
+      ]
+    },
+    {
+      "id": 14,
+      "dimension": 1,
+      "text": "對你來說，「影響他人」這件事？",
+      "options": [
+        { "label": "A", "text": "是我的天命，我天生就會帶動人心", "value": 3 },
+        { "label": "B", "text": "是我重視的，但我用陪伴而非主導的方式", "value": 2 },
+        { "label": "C", "text": "我沒有特別想影響他人，只想做好自己", "value": 0 },
+        { "label": "D", "text": "我希望能影響，但我常不確定自己有沒有這能力", "value": 1 }
+      ]
+    },
+    {
+      "id": 15,
+      "dimension": 2,
+      "text": "一段關係或一件事結束後，你習慣？",
+      "options": [
+        { "label": "A", "text": "深入反思它發生的根本原因與模式", "value": 3 },
+        { "label": "B", "text": "整理自己的情緒，理解自己的感受", "value": 2 },
+        { "label": "C", "text": "快速往前走，不太回頭分析", "value": 0 },
+        { "label": "D", "text": "記住值得留下的部分，慢慢消化其他的", "value": 1 }
+      ]
+    },
+    {
+      "id": 16,
+      "dimension": 3,
+      "text": "當你有一個瘋狂的新想法時？",
+      "options": [
+        { "label": "A", "text": "我會立刻開始想辦法把它實現", "value": 3 },
+        { "label": "B", "text": "我會先把它記下來，思考可行性", "value": 2 },
+        { "label": "C", "text": "我會跟別人分享，看他們的反應", "value": 1 },
+        { "label": "D", "text": "我會考慮它是否實際可執行", "value": 0 }
+      ]
+    },
+    {
+      "id": 17,
+      "dimension": 0,
+      "text": "走進一個有歷史的空間（老房子、古廟等），你會？",
+      "options": [
+        { "label": "A", "text": "感受到強烈的時間感與殘留能量", "value": 3 },
+        { "label": "B", "text": "對它的故事與歷史感到好奇", "value": 1 },
+        { "label": "C", "text": "注意到建築本身的細節與美感", "value": 2 },
+        { "label": "D", "text": "跟平常的空間沒什麼不同感受", "value": 0 }
+      ]
+    },
+    {
+      "id": 18,
+      "dimension": 1,
+      "text": "你理想中的「成功」是？",
+      "options": [
+        { "label": "A", "text": "帶領一群人實現共同的願景與使命", "value": 3 },
+        { "label": "B", "text": "在自己選擇的事情上做到極致", "value": 1 },
+        { "label": "C", "text": "讓周圍的人都因為我而過得更好", "value": 2 },
+        { "label": "D", "text": "建立一個穩定、有品質的生活", "value": 0 }
+      ]
+    },
+    {
+      "id": 19,
+      "dimension": 2,
+      "text": "你如何理解一件複雜的事情？",
+      "options": [
+        { "label": "A", "text": "找到它最底層的結構與規律", "value": 3 },
+        { "label": "B", "text": "把它拆成幾個部分，逐一理解", "value": 1 },
+        { "label": "C", "text": "找人討論，在對話中慢慢清晰", "value": 2 },
+        { "label": "D", "text": "先實際操作，在行動中理解", "value": 0 }
+      ]
+    },
+    {
+      "id": 20,
+      "dimension": 3,
+      "text": "你如何看待「規則」？",
+      "options": [
+        { "label": "A", "text": "規則是可以被重新定義的，我常想打破它", "value": 3 },
+        { "label": "B", "text": "規則有存在的理由，但也有需要突破的時候", "value": 2 },
+        { "label": "C", "text": "遵守規則能讓事情更順利，我傾向配合", "value": 0 },
+        { "label": "D", "text": "我先了解規則的原因，再決定要不要遵守", "value": 1 }
+      ]
+    },
+    {
+      "id": 21,
+      "dimension": 0,
+      "text": "你做決定主要依賴的是？",
+      "options": [
+        { "label": "A", "text": "內在的直覺與感應，那股「對了」的感覺", "value": 3 },
+        { "label": "B", "text": "理性分析加上一點直覺校準", "value": 2 },
+        { "label": "C", "text": "蒐集足夠的資訊後做出判斷", "value": 1 },
+        { "label": "D", "text": "以過去的經驗和邏輯為主要依據", "value": 0 }
+      ]
+    },
+    {
+      "id": 22,
+      "dimension": 1,
+      "text": "當一個計畫需要有人承擔責任時，你的態度是？",
+      "options": [
+        { "label": "A", "text": "我願意站出來，承擔並帶領", "value": 3 },
+        { "label": "B", "text": "我會視情況決定是否接下來", "value": 1 },
+        { "label": "C", "text": "我傾向以顧問的角色協助負責人", "value": 2 },
+        { "label": "D", "text": "我更傾向把負責的事情做到完美", "value": 0 }
+      ]
+    },
+    {
+      "id": 23,
+      "dimension": 2,
+      "text": "當別人的話讓你不舒服，你會？",
+      "options": [
+        { "label": "A", "text": "先思考他為什麼會這樣說，背後的動機是什麼", "value": 3 },
+        { "label": "B", "text": "消化自己的情緒，再決定如何回應", "value": 2 },
+        { "label": "C", "text": "直接反應，說出我的感受或想法", "value": 0 },
+        { "label": "D", "text": "暫時不理會，等情緒平復再說", "value": 1 }
+      ]
+    },
+    {
+      "id": 24,
+      "dimension": 3,
+      "text": "你認為自己的優勢是？",
+      "options": [
+        { "label": "A", "text": "看見別人看不見的可能性，發想創新", "value": 3 },
+        { "label": "B", "text": "整合資源、連結不同的人與想法", "value": 2 },
+        { "label": "C", "text": "穩定執行，確保事情順利完成", "value": 0 },
+        { "label": "D", "text": "深度分析與規劃，確保策略正確", "value": 1 }
+      ]
+    },
+    {
+      "id": 25,
+      "dimension": 0,
+      "text": "你如何看待靈性與日常生活的關係？",
+      "options": [
+        { "label": "A", "text": "靈性滲透在我生活的每一刻，兩者沒有分界", "value": 3 },
+        { "label": "B", "text": "靈性是我重要的生活面向，但保持在特定的時刻", "value": 2 },
+        { "label": "C", "text": "我對靈性有興趣，但還在摸索如何融入日常", "value": 1 },
+        { "label": "D", "text": "我主要以現實與理性面向看待生活", "value": 0 }
+      ]
+    }
+  ]
+}

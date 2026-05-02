@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靈魂頻率測驗 — Novus Crystal Life</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: -apple-system, 'PingFang TC', 'Helvetica Neue', Arial, sans-serif; }
+  .soul-title { font-family: Georgia, 'Times New Roman', 'Songti SC', serif; }
+
+  @keyframes aurora-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .aurora-bg {
+    background: linear-gradient(135deg, #f5d7ff 0%, #ddc8ff 25%, #c8d8ff 50%, #c8f0ff 75%, #f0d8ff 100%);
+    background-size: 300% 300%;
+    animation: aurora-shift 10s ease infinite;
+  }
+
+  .glass {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(160,130,220,0.3); border-radius: 2px; }
+
+  /* ── Character image entrance ── */
+
+  /* 圖片：從略微放大＋往上位移，緩緩縮回正常（電影感 reveal） */
+  @keyframes charReveal {
+    from { opacity: 0; transform: scale(1.07) translateY(12px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+  }
+  .char-image {
+    animation: charReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 底部漸層遮罩：稍微延遲淡入，讓圖先現身再出現文字底座 */
+  @keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .char-overlay { animation: overlayFadeIn 0.5s ease-out 0.5s both; }
+
+  /* S·05 徽章：從左側滑入 */
+  @keyframes badgeSlideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .char-badge { animation: badgeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+
+  /* 靈魂稱號：從下往上淡入 */
+  @keyframes nameRise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .char-name { animation: nameRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both; }
+
+  /* ── 核心天賦卡 — 邊框火花閃爍 ── */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+    45%, 55% { opacity: 1; transform: scale(1)   rotate(20deg); }
+  }
+  .sparkle-wrap { position: relative; overflow: visible !important; }
+  .spark {
+    position: absolute;
+    pointer-events: none;
+    animation: twinkle var(--dur, 2s) ease-in-out var(--delay, 0s) infinite;
+  }
+
+  /* ── 金色掃光文字 ── */
+  @keyframes goldShimmer {
+    0%   { background-position: -250% center; }
+    100% { background-position: 250% center; }
+  }
+  .gold-shimmer {
+    background: linear-gradient(90deg,
+      #c8960c 0%,
+      #ffd700 28%,
+      #fffbe0 50%,
+      #ffd700 72%,
+      #c8960c 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: goldShimmer 2.2s linear infinite;
+  }
+
+  /* ── Radar chart entrance animations ── */
+
+  /* 1. Background grid: fade + scale up from center */
+  @keyframes radarGridIn {
+    from { opacity: 0; transform: scale(0.75); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .radar-grid {
+    transform-origin: 100px 100px;
+    transform-box: view-box;
+    animation: radarGridIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 2. Data fill polygon: spring scale from center */
+  @keyframes radarFillIn {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .radar-data-fill {
+    transform-origin: 100px 100px;
+    transform-box: view-box;
+    animation: radarFillIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+  }
+
+  /* 3. Data stroke polygon: draw path */
+  @keyframes radarStrokeDraw {
+    from { stroke-dashoffset: 360; opacity: 0.4; }
+    to   { stroke-dashoffset: 0;   opacity: 1; }
+  }
+  .radar-data-stroke {
+    stroke-dasharray: 360;
+    stroke-dashoffset: 360;
+    animation: radarStrokeDraw 0.65s ease-out 0.3s both;
+  }
+
+  /* 4. Data points: pop in with stagger */
+  @keyframes dotPop {
+    0%   { transform: scale(0); opacity: 0; }
+    65%  { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .radar-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .radar-dot-1 { animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.78s both; }
+  .radar-dot-2 { animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.88s both; }
+  .radar-dot-3 { animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.98s both; }
+  .radar-dot-4 { animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 1.08s both; }
+  .radar-dot-5 { animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 1.18s both; }
+
+  /* 5. Labels fade in last */
+  @keyframes labelFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .radar-label {
+    animation: labelFadeIn 0.4s ease-out 1.1s both;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-8 pb-16"
+      style="background: linear-gradient(160deg, #fdfcff 0%, #f3eeff 35%, #fff0f8 70%, #eef8ff 100%);">
+
+  <!-- Header -->
+  <div class="flex items-center gap-2 mb-6 opacity-60">
+    <span style="font-size:10px; letter-spacing:0.35em; color:#9b7fd4; font-weight:500; text-transform:uppercase;">✦ Novus Crystal Life ✦</span>
+  </div>
+
+  <!-- ======= MAIN CARD ======= -->
+  <div class="w-full overflow-hidden"
+       style="max-width:375px; margin:0 16px;
+              background:white;
+              border-radius:32px;
+              box-shadow: 0 4px 6px rgba(160,130,220,0.06),
+                          0 10px 25px rgba(160,130,220,0.12),
+                          0 30px 60px rgba(160,130,220,0.10);
+              outline: 1px solid rgba(180,150,240,0.12);">
+
+    <!-- ── CHARACTER IMAGE (top, rectangular, full width) ── -->
+    <div class="relative overflow-hidden" style="height:280px;">
+      <!-- Character image -->
+      <img id="soul-image" src="https://i.meee.com.tw/czlVYCH.png" class="char-image"
+           style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;"/>
+
+      <!-- Bottom fade for name overlay readability -->
+      <div class="char-overlay absolute inset-0"
+           style="background: linear-gradient(180deg, transparent 45%, rgba(255,255,255,0.75) 85%, rgba(255,255,255,0.95) 100%);"></div>
+
+      <!-- Soul ID badge (top-left) -->
+      <div class="char-badge absolute" style="top:14px; left:14px;">
+        <div class="glass" style="padding:5px 14px; border-radius:50px; outline:1px solid rgba(160,130,220,0.25);">
+          <span id="soul-badge" style="font-size:11px; font-weight:600; color:#7b5cbf; letter-spacing:0.12em;"></span>
+        </div>
+      </div>
+
+      <!-- Soul name overlay (bottom of image) -->
+      <div class="char-name absolute bottom-0 left-0 right-0"
+           style="padding:12px 20px 16px;">
+        <div style="font-size:9px; letter-spacing:0.38em; color:#9b7fd4; font-weight:500; text-align:center; text-transform:uppercase; margin-bottom:3px;">
+          靈魂頻率
+        </div>
+        <div id="soul-name" class="soul-title" style="font-size:20px; font-weight:500; color:#3d2870; letter-spacing:0.22em; text-align:center;"></div>
+      </div>
+    </div>
+
+    <!-- ── CONTENT AREA ── -->
+    <div style="padding:24px 22px 8px;">
+
+      <!-- ── RADAR CHART ── -->
+      <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:4px;">
+        <svg id="radar-svg" width="200" height="200" viewBox="0 0 200 200" style="overflow:visible;">
+          <defs>
+            <!-- Aurora gradient fill for data polygon -->
+            <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#d4b0ff; stop-opacity:0.55;"/>
+              <stop offset="100%" style="stop-color:#ffb0e0; stop-opacity:0.35;"/>
+            </linearGradient>
+            <!-- Glow filter for data polygon edge -->
+            <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!--
+            5-axis pentagon radar. Center: (100,100), max radius: 80
+            Axes (compass bearing, clockwise from top):
+              0°  → 直覺力 (top)
+              72° → 引導力 (upper-right)
+              144°→ 洞察力 (lower-right)
+              216°→ 創造力 (lower-left)
+              288°→ 共感力 (upper-left)
+
+            Vertex formula: x = 100 + r*sin(θ°), y = 100 - r*cos(θ°)
+
+            100% (r=80): (100,20) (176.1,75.3) (147.0,164.7) (53.0,164.7) (23.9,75.3)
+             80% (r=64): (100,36) (160.9,80.2) (137.6,151.8) (62.4,151.8) (39.1,80.2)
+             60% (r=48): (100,52) (145.7,85.2) (128.2,138.8) (71.8,138.8) (54.3,85.2)
+             40% (r=32): (100,68) (130.4,90.1) (118.8,125.9) (81.2,125.9) (69.6,90.1)
+             20% (r=16): (100,84) (115.2,95.1) (109.4,112.9) (90.6,112.9) (84.8,95.1)
+          -->
+
+          <!-- Background pentagon grids (grouped for animation) -->
+          <g class="radar-grid">
+            <polygon points="100,84 115.2,95.1 109.4,112.9 90.6,112.9 84.8,95.1"
+                     fill="none" stroke="rgba(180,150,240,0.18)" stroke-width="1"/>
+            <polygon points="100,68 130.4,90.1 118.8,125.9 81.2,125.9 69.6,90.1"
+                     fill="none" stroke="rgba(180,150,240,0.18)" stroke-width="1"/>
+            <polygon points="100,52 145.7,85.2 128.2,138.8 71.8,138.8 54.3,85.2"
+                     fill="none" stroke="rgba(180,150,240,0.18)" stroke-width="1"/>
+            <polygon points="100,36 160.9,80.2 137.6,151.8 62.4,151.8 39.1,80.2"
+                     fill="none" stroke="rgba(180,150,240,0.18)" stroke-width="1"/>
+            <polygon points="100,20 176.1,75.3 147.0,164.7 53.0,164.7 23.9,75.3"
+                     fill="none" stroke="rgba(180,150,240,0.22)" stroke-width="1.2"/>
+            <!-- Axis lines -->
+            <line x1="100" y1="100" x2="100" y2="20"       stroke="rgba(180,150,240,0.22)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="176.1" y2="75.3"   stroke="rgba(180,150,240,0.22)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="147.0" y2="164.7"  stroke="rgba(180,150,240,0.22)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="53.0"  y2="164.7"  stroke="rgba(180,150,240,0.22)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="23.9"  y2="75.3"   stroke="rgba(180,150,240,0.22)" stroke-width="1"/>
+          </g>
+
+          <!-- Data polygon fill (spring scale from center) -->
+          <polygon class="radar-data-fill"
+                   points="100,72 172.3,76.5 116.5,122.7 57.7,158.2 39.1,80.2"
+                   fill="url(#radarGrad)"
+                   stroke="none"/>
+
+          <!-- Data polygon glow stroke -->
+          <polygon points="100,72 172.3,76.5 116.5,122.7 57.7,158.2 39.1,80.2"
+                   fill="none"
+                   stroke="rgba(190,150,255,0.5)"
+                   stroke-width="2.5"
+                   filter="url(#glowFilter)"
+                   stroke-linejoin="round"
+                   class="radar-data-fill"/>
+
+          <!-- Data polygon draw stroke (animated) -->
+          <polygon class="radar-data-stroke"
+                   points="100,72 172.3,76.5 116.5,122.7 57.7,158.2 39.1,80.2"
+                   fill="none"
+                   stroke="#c090e8"
+                   stroke-width="1.5"
+                   stroke-linejoin="round"/>
+
+          <!-- Data points (staggered pop) -->
+          <circle class="radar-dot radar-dot-1" cx="100"   cy="72"    r="4.5" fill="#c090e8" stroke="white" stroke-width="2"/>
+          <circle class="radar-dot radar-dot-2" cx="172.3" cy="76.5"  r="4.5" fill="#c090e8" stroke="white" stroke-width="2"/>
+          <circle class="radar-dot radar-dot-3" cx="116.5" cy="122.7" r="4.5" fill="#c090e8" stroke="white" stroke-width="2"/>
+          <circle class="radar-dot radar-dot-4" cx="57.7"  cy="158.2" r="4.5" fill="#c090e8" stroke="white" stroke-width="2"/>
+          <circle class="radar-dot radar-dot-5" cx="39.1"  cy="80.2"  r="4.5" fill="#c090e8" stroke="white" stroke-width="2"/>
+
+          <!-- Axis labels (fade in last) -->
+          <text class="radar-label" x="100"  y="12"  text-anchor="middle" font-size="10.5" fill="#9070c8" font-family="-apple-system,sans-serif" font-weight="500">直覺力</text>
+          <text class="radar-label" x="184"  y="72"  text-anchor="start"  font-size="10.5" fill="#9070c8" font-family="-apple-system,sans-serif" font-weight="500">引導力</text>
+          <text class="radar-label" x="152"  y="178" text-anchor="start"  font-size="10.5" fill="#9070c8" font-family="-apple-system,sans-serif" font-weight="500">洞察力</text>
+          <text class="radar-label" x="24"   y="178" text-anchor="end"    font-size="10.5" fill="#9070c8" font-family="-apple-system,sans-serif" font-weight="500">創造力</text>
+          <text class="radar-label" x="16"   y="72"  text-anchor="end"    font-size="10.5" fill="#9070c8" font-family="-apple-system,sans-serif" font-weight="500">共感力</text>
+        </svg>
+      </div>
+
+      <!-- ── HASHTAG PILLS ── -->
+      <div id="soul-tags" style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; margin-top:-4px;"></div>
+
+      <!-- ── SOUL QUOTE ── -->
+      <div style="text-align:center; padding:18px 16px;
+                  border-top:1px solid rgba(180,150,240,0.12);
+                  border-bottom:1px solid rgba(180,150,240,0.12);
+                  margin-bottom:18px;">
+        <div style="font-size:10px; letter-spacing:0.3em; color:#c0a0e8; text-transform:uppercase; margin-bottom:8px; font-weight:500;">Soul Quote</div>
+        <p id="soul-quote" style="font-size:14px; color:#5a4080; line-height:1.9; font-style:italic; font-family:Georgia,serif;"></p>
+      </div>
+
+      <!-- ── MATE / GUARD ── -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;">
+
+        <!-- Most compatible -->
+        <div style="border-radius:18px; padding:14px 10px; text-align:center;
+                    background:rgba(80,200,130,0.06);
+                    outline:1px solid rgba(80,200,130,0.2);
+                    transition:transform 0.25s ease;"
+             onmouseover="this.style.transform='scale(1.02)'"
+             onmouseout="this.style.transform='scale(1)'">
+          <div style="font-size:11px; letter-spacing:0.08em; color:#2d7050; font-weight:700;
+                      margin-bottom:1px;">Soulmate</div>
+          <div style="font-size:9px; letter-spacing:0.18em; color:#4a9060; font-weight:500;
+                      margin-bottom:6px;">最契合</div>
+          <div id="soul-soulmate" style="font-size:13px; font-weight:600; color:#1e5535;"></div>
+        </div>
+
+        <!-- Keep distance -->
+        <div style="border-radius:18px; padding:14px 10px; text-align:center;
+                    background:rgba(220,80,80,0.05);
+                    outline:1px solid rgba(220,80,80,0.18);
+                    transition:transform 0.25s ease;"
+             onmouseover="this.style.transform='scale(1.02)'"
+             onmouseout="this.style.transform='scale(1)'">
+          <div style="font-size:11px; letter-spacing:0.08em; color:#8a2020; font-weight:700;
+                      margin-bottom:1px;">Keep Distance</div>
+          <div style="font-size:9px; letter-spacing:0.18em; color:#a04040; font-weight:500;
+                      margin-bottom:6px;">保持距離</div>
+          <div id="soul-avoid" style="font-size:13px; font-weight:600; color:#7d2020;"></div>
+        </div>
+      </div>
+
+      <!-- ── CORE TALENT ── -->
+      <div id="core-talent-card" class="sparkle-wrap"
+           style="border-radius:20px; padding:16px 18px; margin-bottom:18px;
+                  background: linear-gradient(135deg, rgba(240,230,255,0.7) 0%, rgba(255,235,248,0.5) 100%);
+                  outline:1px solid rgba(180,150,240,0.2);">
+        <!-- Label with icon wrapper -->
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+          <div style="width:22px; height:22px; border-radius:7px;
+                      background:rgba(160,130,220,0.15);
+                      outline:1px solid rgba(160,130,220,0.3);
+                      display:flex; align-items:center; justify-content:center;
+                      font-size:11px; color:#9060c8;">
+            ✦
+          </div>
+          <span style="font-size:10px; letter-spacing:0.28em; color:#9060c8; font-weight:600; text-transform:uppercase;">核心天賦</span>
+        </div>
+        <p id="soul-description" style="font-size:13px; color:#5a4080; line-height:1.85;"></p>
+      </div>
+
+      <!-- ── LOCK / CTA SECTION ── -->
+      <div style="border-radius:20px; padding:20px; margin-bottom:8px;
+                  background: linear-gradient(135deg, #1c0a38 0%, #3b1570 100%);
+                  outline:1px solid rgba(255,255,255,0.08);">
+
+        <!-- Header -->
+        <div style="text-align:center; margin-bottom:16px;">
+          <div style="font-size:9px; letter-spacing:0.35em; color:rgba(200,160,255,0.6);
+                      text-transform:uppercase; font-weight:500; margin-bottom:6px;">
+            ✦ 深層解析
+          </div>
+          <div style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.92); margin-bottom:6px;">
+            🔒 解鎖影子課題與命定水晶
+          </div>
+          <div style="font-size:11.5px; color:rgba(200,170,255,0.55); line-height:1.7;">
+            光芒背後藏有陰影。複製你的靈魂金鑰，<br>前往 LINE 頻道<span class="gold-shimmer">揭開你的靈性課題</span>。
+          </div>
+        </div>
+
+        <!-- Key row -->
+        <div style="display:flex; align-items:center; gap:10px;
+                    background:rgba(255,255,255,0.08);
+                    border-radius:14px; padding:12px 16px; margin-bottom:12px;
+                    outline:1px solid rgba(255,255,255,0.1);">
+          <span style="flex:1; font-family:monospace; font-size:15px;
+                       color:rgba(230,200,255,0.9); letter-spacing:0.1em;">
+            VIBE-S05-8R32
+          </span>
+          <button onclick="navigator.clipboard.writeText('VIBE-S05-8R32')"
+                  style="width:34px; height:34px; border-radius:10px;
+                         background:rgba(255,255,255,0.12);
+                         outline:1px solid rgba(255,255,255,0.18);
+                         border:none; cursor:pointer; font-size:15px; color:white;
+                         transition:all 0.2s ease;"
+                  onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+                  onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+            ⧉
+          </button>
+        </div>
+
+        <!-- LINE button -->
+        <!-- LINE 按鈕 — 莫蘭迪綠漸層 + 雙行 + 微光 -->
+        <button id="line-button" onclick="window.open('https://line.me/R/ti/p/@novus','_blank')"
+                style="width:100%; border:none; cursor:pointer;
+                       background: linear-gradient(135deg, #6aab92 0%, #4d9478 60%, #3d836a 100%);
+                       border-radius:16px; padding:13px 16px;
+                       display:flex; align-items:center; gap:12px;
+                       box-shadow: 0 8px 28px rgba(77,148,120,0.28), 0 2px 8px rgba(77,148,120,0.18);
+                       transition:all 0.3s cubic-bezier(0.22,1,0.36,1);"
+                onmouseover="this.style.transform='translateY(-2px) scale(1.01)'; this.style.boxShadow='0 12px 36px rgba(77,148,120,0.38), 0 4px 12px rgba(77,148,120,0.22)';"
+                onmouseout="this.style.transform='translateY(0) scale(1)';   this.style.boxShadow='0 8px 28px rgba(77,148,120,0.28), 0 2px 8px rgba(77,148,120,0.18)';">
+
+          <!-- LINE icon — 去背 SVG，白色氣泡 + 同色 LINE 字 -->
+          <div style="width:42px; height:42px; flex-shrink:0;
+                      display:flex; align-items:center; justify-content:center;">
+            <svg width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- 白色語音氣泡（LINE 外形，無背景） -->
+              <path fill="rgba(255,255,255,0.95)"
+                    d="M50,6 C25,6 4,23 4,44 C4,58 12,70 25,77 L21,93 L42,82 C44,83 47,83 50,83 C75,83 96,66 96,45 C96,24 75,6 50,6 Z"/>
+              <!-- LINE 文字（按鈕底色的深綠，讓字跟氣泡形成對比） -->
+              <text x="50" y="55"
+                    text-anchor="middle"
+                    fill="#3d836a"
+                    font-size="21"
+                    font-weight="900"
+                    font-family="'Arial Black','Helvetica Neue',Arial,sans-serif"
+                    letter-spacing="1.5">LINE</text>
+            </svg>
+          </div>
+
+          <!-- 雙行文字 -->
+          <div style="flex:1; text-align:left;">
+            <div style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.96);
+                        letter-spacing:0.06em; line-height:1; margin-bottom:5px;">
+              尋找命定水晶
+            </div>
+            <div style="font-size:10px; color:rgba(255,255,255,0.58);
+                        letter-spacing:0.1em; line-height:1;">
+              Find Your Crystal Match
+            </div>
+          </div>
+
+          <!-- 箭頭 -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="rgba(255,255,255,0.55)" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+
+        </button>
+      </div>
+
+    </div><!-- /content area -->
+
+    <!-- ── SHARE ROW ── -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; padding:16px 20px 22px;">
+
+      <!-- Share card -->
+      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+                     border-radius:18px; padding:12px 6px;
+                     background:linear-gradient(145deg, rgba(240,225,255,0.8), rgba(255,230,245,0.7));
+                     outline:1px solid rgba(180,150,240,0.3);
+                     border:none; cursor:pointer; color:#7050a8; font-size:10px; font-weight:600;
+                     transition:all 0.25s ease;"
+              onmouseover="this.style.transform='scale(1.05)'"
+              onmouseout="this.style.transform='scale(1)'">
+        <div style="width:30px; height:30px; border-radius:10px; background:rgba(160,130,220,0.15);
+                    display:flex; align-items:center; justify-content:center; font-size:16px;">🌙</div>
+        <span>分享名片</span>
+      </button>
+
+      <!-- Threads -->
+      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+                     border-radius:18px; padding:12px 6px;
+                     background:rgba(245,245,248,0.9);
+                     outline:1px solid rgba(200,200,210,0.5);
+                     border:none; cursor:pointer; color:#333; font-size:10px; font-weight:600;
+                     transition:all 0.25s ease;"
+              onmouseover="this.style.transform='scale(1.05)'"
+              onmouseout="this.style.transform='scale(1)'">
+        <div style="width:30px; height:30px; border-radius:10px; background:rgba(0,0,0,0.06);
+                    display:flex; align-items:center; justify-content:center;
+                    font-size:15px; font-weight:900; line-height:1;">@</div>
+        <span>Threads</span>
+      </button>
+
+      <!-- Instagram -->
+      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+                     border-radius:18px; padding:12px 6px;
+                     background:linear-gradient(145deg, rgba(255,235,248,0.8), rgba(255,230,220,0.6));
+                     outline:1px solid rgba(220,150,180,0.3);
+                     border:none; cursor:pointer; color:#b04070; font-size:10px; font-weight:600;
+                     transition:all 0.25s ease;"
+              onmouseover="this.style.transform='scale(1.05)'"
+              onmouseout="this.style.transform='scale(1)'">
+        <div style="width:30px; height:30px; border-radius:10px;
+                    background:linear-gradient(45deg,#feda77 0%,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5 100%);
+                    display:flex; align-items:center; justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="6" ry="6" stroke="white" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="white"/>
+          </svg>
+        </div>
+        <span>Instagram</span>
+      </button>
+
+      <!-- Facebook -->
+      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+                     border-radius:18px; padding:12px 6px;
+                     background:rgba(235,242,255,0.85);
+                     outline:1px solid rgba(24,119,242,0.2);
+                     border:none; cursor:pointer; color:#1877f2; font-size:10px; font-weight:600;
+                     transition:all 0.25s ease;"
+              onmouseover="this.style.transform='scale(1.05)'"
+              onmouseout="this.style.transform='scale(1)'">
+        <div style="width:30px; height:30px; border-radius:10px; background:rgba(24,119,242,0.12);
+                    display:flex; align-items:center; justify-content:center;
+                    font-size:16px; font-weight:700; color:#1877f2;">f</div>
+        <span>Facebook</span>
+      </button>
+
+    </div>
+
+  </div><!-- /main card -->
+
+<script>
+// ── 雷達圖座標計算 ──────────────────────────────
+function radarPoints(values, maxR) {
+  const cx = 100, cy = 100;
+  return values.map((v, i) => {
+    const bearing = (i * 72) * Math.PI / 180;
+    const r = (v / 100) * maxR;
+    return [
+      cx + r * Math.sin(bearing),
+      cy - r * Math.cos(bearing)
+    ];
+  });
+}
+
+function pointsToStr(pts) {
+  return pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+}
+
+function buildRadarData(svg, values) {
+  const pts = radarPoints(values, 80);
+  const str = pointsToStr(pts);
+
+  const fill = svg.querySelector('.radar-data-fill');
+  const fills = svg.querySelectorAll('.radar-data-fill');
+  fills.forEach(el => el.setAttribute('points', str));
+
+  const stroke = svg.querySelector('.radar-data-stroke');
+  if (stroke) stroke.setAttribute('points', str);
+
+  pts.forEach((pt, i) => {
+    const dot = svg.querySelector('.radar-dot-' + (i + 1));
+    if (dot) {
+      dot.setAttribute('cx', pt[0].toFixed(2));
+      dot.setAttribute('cy', pt[1].toFixed(2));
+    }
+  });
+}
+
+// ── 主渲染函式 ────────────────────────────────────
+function renderResult(soul) {
+  const badge = document.getElementById('soul-badge');
+  if (badge) badge.textContent = soul.id.replace(/^S(\d+)$/, 'S · $1');
+
+  const nameEl = document.getElementById('soul-name');
+  if (nameEl) nameEl.textContent = soul.name;
+
+  const img = document.getElementById('soul-image');
+  if (img) img.src = soul.image;
+
+  const quoteEl = document.getElementById('soul-quote');
+  if (quoteEl) quoteEl.innerHTML = '「' + soul.quote + '」';
+
+  const tagsEl = document.getElementById('soul-tags');
+  if (tagsEl) {
+    const tagColors = [
+      { bg: 'rgba(160,130,220,0.08)', border: 'rgba(160,130,220,0.25)', color: '#8060b8' },
+      { bg: 'rgba(220,120,180,0.08)', border: 'rgba(220,120,180,0.22)', color: '#b05090' },
+      { bg: 'rgba(100,150,220,0.08)', border: 'rgba(100,150,220,0.22)', color: '#4070b0' }
+    ];
+    tagsEl.innerHTML = soul.tags.map((t, i) => {
+      const c = tagColors[i % tagColors.length];
+      return `<span style="padding:4px 13px; border-radius:50px; background:${c.bg}; outline:1px solid ${c.border}; font-size:10px; font-weight:500; color:${c.color}; letter-spacing:0.05em;">#${t}</span>`;
+    }).join('');
+  }
+
+  const descEl = document.getElementById('soul-description');
+  if (descEl) descEl.textContent = soul.description;
+
+  const soulmateEl = document.getElementById('soul-soulmate');
+  if (soulmateEl) soulmateEl.textContent = soul.soulmate;
+
+  const avoidEl = document.getElementById('soul-avoid');
+  if (avoidEl) avoidEl.textContent = soul.avoid;
+
+  const lineBtn = document.getElementById('line-button');
+  if (lineBtn) {
+    lineBtn.onclick = () => window.open('https://line.me/R/ti/p/@YOUR_LINE_ID', '_blank');
+  }
+
+  const svg = document.getElementById('radar-svg');
+  if (svg && soul.radar) {
+    buildRadarData(svg, soul.radar);
+  }
+}
+
+// ── 核心天賦卡邊框火花 ──────────────────────────
+(function() {
+  const card = document.getElementById('core-talent-card');
+  if (!card) return;
+  const chars  = ['✦', '✧', '⋆', '✦', '✦', '·', '✧'];
+  const colors = ['#d4a0ff','#ffcc66','#ffa0d8','#a0d4ff','#ffe080','#c8a0ff'];
+  const count  = 14;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'spark';
+    const side = i % 4;
+    let x, y;
+    if      (side === 0) { x = 5 + Math.random() * 90;  y = -14 + Math.random() * 10; }
+    else if (side === 1) { x = 96 + Math.random() * 8;  y = 5   + Math.random() * 90; }
+    else if (side === 2) { x = 5 + Math.random() * 90;  y = 100 + Math.random() * 8;  }
+    else                 { x = -10 + Math.random() * 8; y = 5   + Math.random() * 90; }
+    el.style.left    = x + '%';
+    el.style.top     = y + '%';
+    el.style.fontSize = (7 + Math.random() * 7) + 'px';
+    el.style.color   = colors[Math.floor(Math.random() * colors.length)];
+    el.style.setProperty('--dur',   (1.2 + Math.random() * 2.2) + 's');
+    el.style.setProperty('--delay', (Math.random() * 3.5)        + 's');
+    el.textContent = chars[Math.floor(Math.random() * chars.length)];
+    card.appendChild(el);
+  }
+})();
+
+// ── 入口 ──────────────────────────────────────────
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const typeId = params.get('type') || 'S05';
+
+  fetch('assets/data/souls.json')
+    .then(r => {
+      if (!r.ok) throw new Error('souls.json not found');
+      return r.json();
+    })
+    .then(souls => {
+      const soul = souls.find(s => s.id === typeId);
+      if (!soul) {
+        console.error('未知的靈魂型號:', typeId);
+        return;
+      }
+      renderResult(soul);
+    })
+    .catch(err => console.error('載入資料失敗:', err));
+})();
+</script>
+</body>
+</html>
