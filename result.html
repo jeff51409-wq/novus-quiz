@@ -359,7 +359,7 @@
       </div>
 
       <!-- ── LOCK / CTA SECTION ── -->
-      <div style="border-radius:20px; padding:20px; margin-bottom:8px;
+      <div id="lock-section" style="border-radius:20px; padding:20px; margin-bottom:8px;
                   background: linear-gradient(135deg, #1c0a38 0%, #3b1570 100%);
                   outline:1px solid rgba(255,255,255,0.08);">
 
@@ -452,11 +452,30 @@
 
     </div><!-- /content area -->
 
+    <!-- ── 我也要測驗按鈕（分享名片模式顯示） ── -->
+    <div id="also-test-btn" style="display:none; padding:0 20px 16px;">
+      <button onclick="window.location.href='index.html'"
+              style="width:100%; border:none; cursor:pointer;
+                     background:linear-gradient(135deg, #9b7fd4 0%, #7b5cbf 100%);
+                     border-radius:16px; padding:15px 16px;
+                     font-size:15px; font-weight:700; color:white;
+                     letter-spacing:0.08em;
+                     box-shadow:0 8px 28px rgba(140,100,220,0.28);
+                     transition:all 0.3s cubic-bezier(0.22,1,0.36,1);"
+              onmouseover="this.style.transform='translateY(-2px)'"
+              onmouseout="this.style.transform='translateY(0)'">
+        ✨ 我也要測驗
+      </button>
+    </div>
+
     <!-- ── SHARE ROW ── -->
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; padding:16px 20px 22px;">
+    <div id="share-label" style="padding:4px 20px 8px; text-align:center;">
+      <div style="font-size:9px; letter-spacing:0.35em; color:#9b7fd4; text-transform:uppercase; font-weight:600;">分享你的結果</div>
+    </div>
+    <div id="share-row" style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; padding:8px 20px 22px;">
 
       <!-- Share card -->
-      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+      <button id="share-card-btn" style="display:flex; flex-direction:column; align-items:center; gap:5px;
                      border-radius:18px; padding:12px 6px;
                      background:linear-gradient(145deg, rgba(240,225,255,0.8), rgba(255,230,245,0.7));
                      outline:1px solid rgba(180,150,240,0.3);
@@ -470,7 +489,7 @@
       </button>
 
       <!-- Threads -->
-      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+      <button id="share-threads-btn" style="display:flex; flex-direction:column; align-items:center; gap:5px;
                      border-radius:18px; padding:12px 6px;
                      background:rgba(245,245,248,0.9);
                      outline:1px solid rgba(200,200,210,0.5);
@@ -485,7 +504,7 @@
       </button>
 
       <!-- Instagram -->
-      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+      <button id="share-ig-btn" style="display:flex; flex-direction:column; align-items:center; gap:5px;
                      border-radius:18px; padding:12px 6px;
                      background:linear-gradient(145deg, rgba(255,235,248,0.8), rgba(255,230,220,0.6));
                      outline:1px solid rgba(220,150,180,0.3);
@@ -506,7 +525,7 @@
       </button>
 
       <!-- Facebook -->
-      <button style="display:flex; flex-direction:column; align-items:center; gap:5px;
+      <button id="share-fb-btn" style="display:flex; flex-direction:column; align-items:center; gap:5px;
                      border-radius:18px; padding:12px 6px;
                      background:rgba(235,242,255,0.85);
                      outline:1px solid rgba(24,119,242,0.2);
@@ -600,7 +619,7 @@ function renderResult(soul) {
 
   const lineBtn = document.getElementById('line-button');
   if (lineBtn) {
-    lineBtn.onclick = () => window.open('https://line.me/R/ti/p/@YOUR_LINE_ID', '_blank');
+    lineBtn.onclick = () => window.open('https://line.me/R/ti/p/@novus', '_blank');
   }
 
   const svg = document.getElementById('radar-svg');
@@ -636,10 +655,59 @@ function renderResult(soul) {
   }
 })();
 
+// ── 分享按鈕設定 ───────────────────────────────────
+function setupShareButtons(soul, typeId) {
+  const base = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+  const shareUrl = base + 'result.html?type=' + typeId + '&share=1';
+  const shareText = '靈魂頻率：' + soul.name + ' | 測驗你的命定水晶';
+
+  const cardBtn = document.getElementById('share-card-btn');
+  if (cardBtn) cardBtn.onclick = () => {
+    if (navigator.share) {
+      navigator.share({ title: shareText, url: shareUrl });
+    } else {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert('分享連結已複製！');
+      });
+    }
+  };
+
+  const threadsBtn = document.getElementById('share-threads-btn');
+  if (threadsBtn) threadsBtn.onclick = () => {
+    window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + '\n\n' + shareUrl), '_blank');
+  };
+
+  const igBtn = document.getElementById('share-ig-btn');
+  if (igBtn) igBtn.onclick = () => {
+    navigator.clipboard.writeText(shareText + '\n\n' + shareUrl).then(() => {
+      alert('文字已複製，請貼到 Instagram！');
+    }).catch(() => {
+      prompt('複製這段文字：', shareText + '\n\n' + shareUrl);
+    });
+  };
+
+  const fbBtn = document.getElementById('share-fb-btn');
+  if (fbBtn) fbBtn.onclick = () => {
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl) + '&quote=' + encodeURIComponent(shareText), '_blank');
+  };
+}
+
 // ── 入口 ──────────────────────────────────────────
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const typeId = params.get('type') || 'S05';
+  const isShare = params.get('share') === '1';
+
+  if (isShare) {
+    const lockSection = document.getElementById('lock-section');
+    if (lockSection) lockSection.style.display = 'none';
+    const alsoTestBtn = document.getElementById('also-test-btn');
+    if (alsoTestBtn) alsoTestBtn.style.display = 'block';
+    const shareRow = document.getElementById('share-row');
+    if (shareRow) shareRow.style.display = 'none';
+    const shareLabel = document.getElementById('share-label');
+    if (shareLabel) shareLabel.style.display = 'none';
+  }
 
   fetch('assets/data/souls.json')
     .then(r => {
@@ -653,6 +721,7 @@ function renderResult(soul) {
         return;
       }
       renderResult(soul);
+      setupShareButtons(soul, typeId);
     })
     .catch(err => console.error('載入資料失敗:', err));
 })();
