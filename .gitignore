@@ -1,0 +1,9 @@
+.playwright-mcp/
+.superpowers/
+docs/
+*.docx
+*.doc
+*.pdf
+node_modules/
+.DS_Store
+Thumbs.db
